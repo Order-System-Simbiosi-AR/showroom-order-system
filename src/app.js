@@ -110,8 +110,15 @@ function trussMember(axis, cx, cy, cz, len, parent) {
       pts.push(p(t, -o), p(tm, o), p(tm, o), p(t1, -o));
     }
   }
-  lineSegments(pts, '#8d9590', parent);
+  // Diagonali come tubi (Ø 2,4 cm) invece di linee sottili: istanziati per non appesantire il render.
+  const n = pts.length / 2, tube = new THREE.InstancedMesh(DIAG_GEO, metal, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    const a = pts[2 * i], b = pts[2 * i + 1], A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), l = d.length();
+    q.setFromUnitVectors(up, d.normalize()); m4.compose(A.add(v.set(...b)).multiplyScalar(.5), q, new THREE.Vector3(1, l, 1)); tube.setMatrixAt(i, m4);
+  }
+  tube.userData.noHit = true; parent.add(tube);
 }
+const DIAG_GEO = new THREE.CylinderGeometry(.012, .012, 1, 6);
 function buildModel() {
   stand = new THREE.Group(); scene.add(stand);
   truss = new THREE.Group(); hall = new THREE.Group(); stand.add(truss, hall);
