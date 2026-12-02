@@ -21,10 +21,10 @@ Viste: Orbita, Pianta, Entra (altezza occhi 1,65 m, W A S D o frecce). L'icona f
 | A1, A2, A3 | 370 / 498 / 378 × H 343 | parete lunga a nord, tre teli contigui (1246) |
 | B | 654 × H 343 | lato sinistro |
 | C | 819 × H 343 | lato destro |
-| D | 530 × H 343 | lato sud, verso il muro (la lista del 18.11 indicava 543) |
+| D | 543 × H 343 | lato sud, verso il muro (la pianta del 20.11 indica 530) |
 | E | 509 × H 250 | parete bassa in basso a sinistra |
 
-Fonte: `SHOWROOM TECNO_A esecutivo agg_to 20_11.pdf` e schema pareti del 18.11. Le posizioni sono ricostruite dalla pianta e il modello non sostituisce gli esecutivi di stampa. Le quote stanno in `src/model.js`.
+Fonti: per le misure delle grafiche fanno fede le note del 18.11 (lista teli e schema pareti); la pianta `SHOWROOM TECNO_A esecutivo agg_to 20_11.pdf` serve solo per la posizione nel 3D. Le posizioni sono ricostruite dalla pianta e il modello non sostituisce gli esecutivi di stampa. Le quote stanno in `src/model.js`.
 
 ## Formato del JSON
 

@@ -29,8 +29,8 @@ export const SURFACES = [
     source: 'Pianta 20.11 · grafica B 654 × 343', description: 'Lato sinistro del perimetro, dall’angolo con la parete A fino alla parete bassa E. Logo in alto + furgone. Visto da dentro, il lato sinistro del telo è quello verso E.'},
   {id: 'C', name: 'Parete C · lato destro', group: 'alta', w: 8.19, h: H, p: [FACE.right - F, y, 0.35 + 4.095], ry: -Math.PI / 2, color: UNPRINTED_COLOR,
     source: 'Pianta 20.11 · grafica C 819 × 343', description: 'Lato destro, tutta la lunghezza: grafica ORDER. Nello schema 18.11 il telo è composto da moduli verticali da circa 100 cm. Dietro c’è il muro del padiglione.'},
-  {id: 'D', name: 'Parete D · lato sud', group: 'alta', w: 5.30, h: H, p: [7.54 + 2.65, y, FACE.bottom - F], ry: Math.PI, color: UNPRINTED_COLOR,
-    source: 'Pianta 20.11 · grafica D 530 × 343 (lista 18.11: 543)', description: 'Lato sud verso il muro del padiglione, grafica furgone. La pianta del 20.11 quota 530 cm, la lista del 18.11 e il file bozza hanno 543 cm: nel modello vale 530 e l’immagine viene ritagliata di poco.'},
+  {id: 'D', name: 'Parete D · lato sud', group: 'alta', w: 5.43, h: H, p: [7.41 + 2.715, y, FACE.bottom - F], ry: Math.PI, color: UNPRINTED_COLOR,
+    source: 'Lista grafiche 18.11 · grafica D 543 × 343', description: 'Lato sud verso il muro del padiglione, grafica furgone. Per le misure delle grafiche fanno fede le note del cliente (543 cm); la pianta del 20.11 indica 530 cm e serve solo per la posizione nel 3D. Il telo finisce contro il lato destro.'},
   {id: 'E', name: 'Parete bassa E', group: 'bassa', w: 5.09, h: 2.50, p: [0.33 + 2.545, 1.25, 6.98 - F], ry: Math.PI, color: UNPRINTED_COLOR,
     source: 'Pianta 20.11 · grafica E 509 × 250 · parete H 250', description: 'Parete bassa alta 250 cm, nell’angolo in basso a sinistra: professional grigio + ORDER System arancio. Il lato rivolto al sud non è graficato.'},
 ];
@@ -44,7 +44,7 @@ export const WALLS = [
   {x: 0.35 + 6.23, z: FACE.top - T / 2, w: 12.46, d: T, name: 'A'},
   {x: FACE.left - T / 2, z: 0.35 + 3.27, w: T, d: 6.54, name: 'B'},
   {x: FACE.right + T / 2, z: 0.35 + 4.095, w: T, d: 8.19, name: 'C'},
-  {x: 7.54 + 2.65, z: FACE.bottom + T / 2, w: 5.30, d: T, name: 'D'},
+  {x: 7.41 + 2.715, z: FACE.bottom + T / 2, w: 5.43, d: T, name: 'D'},
   {x: 0.33 + 2.545, z: 6.98 + T / 2, w: 5.09, d: T, h: 2.5, name: 'E'},
 ];
 // Colonna strutturale esistente 20 × 50 × H 250 accanto a E (pianta).
