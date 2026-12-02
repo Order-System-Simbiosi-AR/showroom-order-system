@@ -110,8 +110,15 @@ function trussMember(axis, cx, cy, cz, len, parent) {
       pts.push(p(t, -o), p(tm, o), p(tm, o), p(t1, -o));
     }
   }
-  lineSegments(pts, '#8d9590', parent);
+  // Diagonali come tubi (Ø 2,4 cm) invece di linee sottili: istanziati per non appesantire il render.
+  const n = pts.length / 2, tube = new THREE.InstancedMesh(DIAG_GEO, metal, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    const a = pts[2 * i], b = pts[2 * i + 1], A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), l = d.length();
+    q.setFromUnitVectors(up, d.normalize()); m4.compose(A.add(v.set(...b)).multiplyScalar(.5), q, new THREE.Vector3(1, l, 1)); tube.setMatrixAt(i, m4);
+  }
+  tube.userData.noHit = true; parent.add(tube);
 }
+const DIAG_GEO = new THREE.CylinderGeometry(.012, .012, 1, 6);
 function buildModel() {
   stand = new THREE.Group(); scene.add(stand);
   truss = new THREE.Group(); hall = new THREE.Group(); stand.add(truss, hall);
@@ -355,7 +362,7 @@ async function init() {
     scene.add(new THREE.HemisphereLight('#ffffff', '#b9b7ae', 2.1)); const sun = new THREE.DirectionalLight('#ffffff', 1.2); sun.position.set(-2, 15, 16); sun.target.position.set(6.6, 0, 4.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 45}); sun.shadow.bias = -.0005; sun.shadow.normalBias = .02; scene.add(sun, sun.target);
     const fill = new THREE.DirectionalLight('#ffffff', .45); fill.position.set(16, 9, -8); scene.add(fill);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), material('#eae9e3')); ground.rotation.x = -Math.PI / 2; ground.position.set(6.6, -.015, 4.4); ground.receiveShadow = true; scene.add(ground);
-    buildModel(); buildMap(); wireUI(); resize(); setMode('orbit'); selectFace('A2'); applyOptions(); updateCounts(); await loadInitialProject(); $('loading').hidden = true; requestAnimationFrame(tick);
+    buildModel(); buildMap(); wireUI(); resize(); setMode('walk'); selectFace('A2'); applyOptions(); updateCounts(); await loadInitialProject(); $('loading').hidden = true; requestAnimationFrame(tick);
     // Stato leggibile per le verifiche del modello, senza dati immagine.
     window.standApp = {getSummary: () => ({mode, selected, projectName, surfaces: CUSTOMIZABLE_SURFACES.length, images: CUSTOMIZABLE_SURFACES.filter(s => states[s.id].data).length, camera: camera.position.toArray(), calls: renderer.info.render.calls}), nextName, setView: (p, t, fov = 50) => setMode('orbit', {p, target: t, fov}), walk: (p, t) => setMode('walk', {p, target: t})};
   } catch (error) {console.error('Impossibile avviare lo showroom 3D:', error); $('loading').hidden = true; $('webgl-error').hidden = false;}
