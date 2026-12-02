@@ -1,0 +1,13 @@
+{
+  "name": "showroom-order-system",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Render 3D dello showroom Order System (Tecno A)",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --minify --format=iife --target=es2020 --outfile=js/bundle.js --legal-comments=none",
+    "iniziale": "node tools/json-to-iniziale.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.0" }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Showroom Order System · Tecno A. Interfaccia e logica derivate dal tool "Stand 3D" realizzato da Francesco Totaro per Gradus (Tecno A); three.js r180 (MIT) incluso in js/bundle.js. -->
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f2ef"><meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Showroom Order System · Tecno A. Render 3D per la revisione del progetto grafico delle pareti.">
+  <title>Showroom Order System · Render 3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23e8700a'/%3E%3Ccircle cx='20' cy='20' r='8' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity"><div class="mark" aria-hidden="true">OS</div><div><h1>Showroom Order System <span>/ Render 3D</span></h1><p>Tecno A <span>·</span> 13,16 × 8,87 m <span>·</span> <span id="model-revision">Esecutivo 20.11.2026</span></p></div></div>
+    <div class="project-actions"><span id="save-status" role="status">Caricamento progetto…</span><button id="import-btn" class="quiet" aria-label="Apri progetto"><span data-icon="folder"></span><span>Apri progetto</span></button><button id="export-btn" class="primary"><span data-icon="save"></span><span>Salva progetto</span></button><button id="help-btn" class="icon-btn" aria-label="Guida e misure del modello"><span data-icon="help"></span></button></div>
+  </header>
+  <main class="workspace">
+    <aside class="surface-panel panel" aria-label="Superfici dello showroom">
+      <div class="panel-title"><div><h2>Superfici</h2><p id="surface-count"></p></div><button class="icon-btn mobile-close" aria-label="Chiudi superfici" id="close-surfaces"><span data-icon="close"></span></button></div>
+      <div class="surface-list" id="surface-list"></div>
+      <div class="panel-foot"><span id="assigned-count"></span><div class="progress"><span id="assigned-progress"></span></div><p>Le pareti senza immagine restano grigio chiaro con il codice e la misura.</p></div>
+    </aside>
+    <section class="viewport panel" id="viewport" aria-label="Modello 3D interattivo dello showroom">
+      <div class="view-toolbar"><div class="segmented" aria-label="Modalità di navigazione"><button id="overview-btn" class="active" title="Vista generale" aria-pressed="true"><span data-icon="cube"></span><span>Orbita</span></button><button id="plan-btn" title="Vista dall’alto" aria-pressed="false"><span data-icon="plan"></span><span>Pianta</span></button><button id="walk-btn" title="Naviga ad altezza visitatore" aria-pressed="false"><span data-icon="walk"></span><span>Entra</span></button></div><div class="view-actions"><button id="capture-btn" class="icon-btn" aria-label="Scarica immagine della vista" title="Scarica immagine della vista"><span data-icon="camera"></span></button><button id="fullscreen-btn" class="icon-btn" aria-label="Schermo intero" title="Schermo intero"><span data-icon="expand"></span></button></div></div>
+      <div id="scene" tabindex="0" aria-label="Trascina per ruotare il modello. In modalità Entra usa W A S D o le frecce per muoverti."></div>
+      <div id="face-labels" aria-hidden="true"></div>
+      <div id="loading" role="status"><div class="loading-mark"></div>Preparazione dello showroom…</div>
+      <div id="webgl-error" hidden><h2>Il 3D non è disponibile</h2><p>Apri questa pagina in Chrome, Edge o Safari con l’accelerazione grafica attiva.</p><button onclick="location.reload()">Riprova</button></div>
+      <div class="scene-caption"><span class="live-dot"></span><span id="view-caption">Vista generale</span><span class="caption-divider">/</span><span id="selected-caption"></span></div>
+      <div class="view-settings"><label><input id="show-truss" type="checkbox" checked>Americana</label><label><input id="show-hall" type="checkbox" checked>Muri del padiglione</label><label><input id="show-codes" type="checkbox" checked>Codici</label></div>
+      <div class="nav-hint" id="nav-hint">Trascina per ruotare · rotella per avvicinarti</div>
+      <div class="walk-tools" id="walk-tools" hidden><select id="walk-preset" aria-label="Vai a un punto dello showroom"><option value="center">Verso la parete A</option><option value="toB">Verso la parete B</option><option value="toC">Verso la parete C</option><option value="toD">Verso la parete D</option><option value="toE">Verso la parete E</option></select><span>Altezza occhi 1,65 m</span></div>
+      <div class="dpad" id="dpad" hidden aria-label="Comandi per camminare"><button data-move="KeyW" class="forward" aria-label="Avanti">↑</button><button data-move="KeyA" aria-label="Sinistra">←</button><button data-move="KeyS" aria-label="Indietro">↓</button><button data-move="KeyD" aria-label="Destra">→</button></div>
+      <div class="minimap"><div><span>Pianta</span><span id="minimap-mode">13,16 × 8,87 m</span></div><svg id="minimap-svg" viewBox="-0.6 -0.6 14.4 10.1" role="img" aria-label="Pianta con posizione del visitatore"><g id="map-base"></g><g id="map-surfaces"></g><g id="camera-marker" style="display:none"><circle r=".22"></circle><path d="M-.4 -.7 0 -1.1.4 -.7"></path></g></svg></div>
+      <div class="mobile-tools"><button id="open-surfaces"><span data-icon="layers"></span>Superfici</button><button id="open-editor"><span data-icon="image"></span><span id="mobile-selected">Grafica</span></button></div>
+    </section>
+    <aside class="editor-panel panel" id="editor" aria-label="Grafica della superficie selezionata">
+      <div class="editor-scroll">
+        <div class="editor-heading"><div><span id="face-group" class="eyebrow"></span><h2><span id="face-id"></span> <span id="face-title"></span></h2></div><button class="icon-btn mobile-close" id="close-editor" aria-label="Chiudi grafica"><span data-icon="close"></span></button></div>
+        <div class="dimension-row"><span id="face-size"></span><button id="focus-face" class="text-btn"><span data-icon="focus"></span>Inquadra</button></div>
+        <div id="artwork-controls">
+          <div class="art-preview" id="art-preview" role="button" tabindex="0" aria-label="Carica o trascina un’immagine per questa superficie"><img id="art-thumb" alt="Anteprima della grafica"><div id="empty-preview" hidden><span data-icon="image"></span><p>La grafica va qui.</p><span>Trascina un’immagine o caricala sotto</span></div><span id="art-ratio"></span></div>
+          <button id="upload-btn" class="primary upload"><span data-icon="upload"></span><span id="upload-label">Carica immagine</span></button>
+          <div class="file-row"><span id="file-name"></span><button id="remove-image" class="text-btn">Rimuovi</button></div>
+          <section class="image-settings" id="image-settings"><label class="field">Adattamento<select id="fit"><option value="cover">Riempi senza deformare</option><option value="contain">Mostra immagine intera</option><option value="stretch">Allunga alla superficie</option></select></label><label class="slider-label" for="zoom">Scala immagine <output id="zoom-value">100%</output></label><input id="zoom" type="range" min="50" max="250" value="100" step="1"><label class="slider-label" for="offset-x">Posizione orizzontale <output id="offset-x-value">0</output></label><input id="offset-x" type="range" min="-100" max="100" value="0"><label class="slider-label" for="offset-y">Posizione verticale <output id="offset-y-value">0</output></label><input id="offset-y" type="range" min="-100" max="100" value="0"><div class="image-actions"><button id="rotate-image"><span data-icon="rotate"></span>Ruota 90°</button><button id="flip-image" aria-pressed="false"><span data-icon="flip"></span>Specchia</button></div><button id="reset-transform" class="text-btn reset-transform">Ripristina posizione e scala</button></section>
+          <div class="color-row"><label for="base-color">Colore di fondo</label><input type="color" id="base-color" value="#d6d4cd" aria-label="Colore di fondo della superficie"></div>
+        </div>
+        <div class="surface-note"><p id="face-description"></p><span id="face-source"></span></div>
+      </div>
+      <div class="editor-foot"><span data-icon="lock"></span><p>Le immagini restano nel tuo browser. Con “Salva progetto” le scarichi insieme alla configurazione.</p></div>
+    </aside>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" hidden><input id="project-input" type="file" accept="application/json,.json" hidden>
+  <dialog id="help-dialog"><form method="dialog"><button class="icon-btn dialog-close" aria-label="Chiudi guida"><span data-icon="close"></span></button></form><span class="eyebrow">Showroom Order System · Tecno A</span><h2>Apri il progetto.<br>Guarda lo showroom.</h2>
+    <ol><li><strong>Apri progetto</strong> carica il file JSON ricevuto dall’agenzia: le grafiche delle pareti si aggiornano sul render.</li><li><strong>Orbita, Pianta, Entra.</strong> In “Entra” trascina per guardarti intorno e muoviti con W A S D o con le frecce; Shift aumenta la velocità.</li><li><strong>Scegli una parete</strong> nella lista, sulla pianta o direttamente nel 3D. Si può caricare un’immagine, adattarla, ruotarla e specchiarla.</li><li><strong>Salva progetto</strong> scarica un nuovo JSON con tutte le immagini e il numero di versione aumentato di uno. L’icona fotocamera scarica la vista corrente.</li></ol>
+    <div class="model-note"><h3>Misure del modello</h3><p>Ricostruito dalla pianta esecutiva del 20 novembre 2026: americana 13,16 × 8,87 m con campate da 4 m, teli alti 3,43 m. Teli A1 370, A2 498, A3 378 (parete lunga, 1246 cm), B 654, C 819, D 530 e parete bassa E 509 × 250 cm.</p><p>Le posizioni sono ricostruite dalla pianta; la scena mostra l’americana, i muri del padiglione e le pareti senza arredi. Il modello non sostituisce gli esecutivi di stampa.</p></div></dialog>
+  <script src="progetto-iniziale.js"></script>
+  <script src="js/bundle.js"></script>
+  <script>window.addEventListener('load',function(){setTimeout(function(){if(!window.standApp){var l=document.getElementById('loading');if(l&&!l.hidden){l.innerHTML='Non riesco ad avviare il 3D. Ricarica la pagina o prova con Chrome, Edge o Safari aggiornati.'}}},8000)})</script>
+</body>
+</html>
