@@ -85,7 +85,7 @@ async function applyProject(data, fallbackName) {
 
 // ---------- Modello 3D ----------
 function material(color, other = {}) {return new THREE.MeshStandardMaterial({color, roughness: .82, ...other});}
-const backFinish = material('#8b8780'), metal = material('#9aa1a3', {metalness: .5, roughness: .42}), hallMat = material('#d9d7d0', {roughness: .95, transparent: true, opacity: .16, depthWrite: false}), dark = material('#4a4e49');
+const backFinish = material('#f3f2ee'), metal = material('#9aa1a3', {metalness: .5, roughness: .42}), hallMat = material('#d9d7d0', {roughness: .95, transparent: true, opacity: .16, depthWrite: false}), dark = material('#4a4e49');
 function box(w, h, d, x, y, z, mat, parent = stand, collision = false) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m);
   if (collision) colliders.push({x, z, w, d, parent}); return m;
